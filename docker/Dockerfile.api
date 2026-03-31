@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
+WORKDIR /app
+COPY ["backend/DevSecOpsDashboard.API/DevSecOpsDashboard.API.csproj", "DevSecOpsDashboard.API/"]
+RUN dotnet restore "DevSecOpsDashboard.API/DevSecOpsDashboard.API.csproj"
+COPY backend/ .
+RUN dotnet build "DevSecOpsDashboard.API/DevSecOpsDashboard.API.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "DevSecOpsDashboard.API/DevSecOpsDashboard.API.csproj" -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:7.0
+WORKDIR /app
+COPY --from=publish /app/publish .
+EXPOSE 80 443
+ENTRYPOINT ["dotnet", "DevSecOpsDashboard.API.dll"]

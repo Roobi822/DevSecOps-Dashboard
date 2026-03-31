@@ -1,0 +1,39 @@
+## Visual Studio
+.vs/
+.vscode/
+*.sln.iml
+bin/
+obj/
+
+## User-specific files
+*.suo
+*.user
+*.userosscache
+
+## Node
+node_modules/
+npm-debug.log*
+
+## Angular
+dist/
+.angular/
+
+## Environment files
+.env
+.env.local
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Logs
+logs/
+*.log
+
+## Database
+*.mdf
+*.ldf
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
